@@ -261,7 +261,9 @@ pub fn run<C: Config>() {
     let _ = fs::remove_dir_all(&out);
     fs::create_dir_all(&out).unwrap_or_else(|e| fail(&format!("{}: {e}", out.display())));
     let (frames, budget) = (plan.frames, plan.budget);
-    let root = FileAssetReader::get_base_path().join("assets");
+    // The game's own asset folder, not always `assets`.
+    let folder = C::asset_plugin().file_path;
+    let root = FileAssetReader::get_base_path().join(&folder);
     if !root.is_dir() {
         fail(&format!(
             "no asset folder at {}; run through `cargo run`",
@@ -271,15 +273,16 @@ pub fn run<C: Config>() {
     let fetches = Fetches::default();
     let log = fetches.clone();
     // Registered before `AssetPlugin`, so it becomes the default source.
+    let watched = folder.clone();
     let source = AssetSourceBuilder::new(move || {
         Box::new(Counting {
-            inner: FileAssetReader::new("assets"),
+            inner: FileAssetReader::new(&folder),
             root: root.clone(),
             log: log.clone(),
         })
     })
     .with_watcher(AssetSource::get_default_watcher(
-        "assets".into(),
+        watched,
         Duration::from_millis(300),
     ));
 
