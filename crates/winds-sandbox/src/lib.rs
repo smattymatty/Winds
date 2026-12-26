@@ -1,5 +1,5 @@
 //! Play a game from a script, see it, and read its state. A runner is
-//! `fn main() { anemoi_sandbox::run::<MyGame>() }`; `--window` watches the same script.
+//! `fn main() { winds_sandbox::run::<MyGame>() }`; `--window` watches the same script.
 //! Headless by default at a fixed 60 fps clock, so runs repeat exactly. Writes
 //! `target/sandbox/<script>/`: `frame_NNNN.png`, `state.log`, `fetches.log`.
 //! A `golden` beat checks its frame against an approved image; `--bless` approves.
@@ -869,7 +869,7 @@ mod tests {
 
     #[test]
     fn a_golden_misses_by_frame_and_count_and_bless_approves_the_frame() {
-        let out = std::env::temp_dir().join(format!("anemoi-golden-{}", std::process::id()));
+        let out = std::env::temp_dir().join(format!("winds-golden-{}", std::process::id()));
         let _ = fs::remove_dir_all(&out);
         let g = Golden {
             frame: 7,
@@ -912,7 +912,7 @@ mod tests {
     /// `MAX_DIFFERING` is a ceiling: that many pixels off still passes, one more misses.
     #[test]
     fn a_golden_passes_at_the_max_differing_and_misses_one_past_it() {
-        let out = std::env::temp_dir().join(format!("anemoi-golden-max-{}", std::process::id()));
+        let out = std::env::temp_dir().join(format!("winds-golden-max-{}", std::process::id()));
         let _ = fs::remove_dir_all(&out);
         fs::create_dir_all(&out).unwrap();
         let g = Golden {

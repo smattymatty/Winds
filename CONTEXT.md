@@ -1,4 +1,4 @@
-# Anemoi vocabulary
+# Winds vocabulary
 
 The engine speaks in neutral words. A game maps its own names onto these and
 keeps them in its own code: no game's words appear in `crates/`

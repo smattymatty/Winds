@@ -1,11 +1,11 @@
-# Anemoi
+# Winds
 
 Two Rust libraries for turn-based, top-down 2D games in Bevy, roguelikes first.
 
 - **Aeolus** is the simulation: the grid, the Units, the rules, every Turn. It doesn't need Bevy.
 - **Boreas** connects Aeolus to Bevy and handles the presentation: input, animation, menus.
 
-Because Aeolus doesn't need Bevy, the whole game can be simulated headless, on a server or in CI. **anemoi-sandbox** is the test framework: a TOML file scripts any action, frame by frame, and checks the state the game declares. Today a script starts from the game's startup. With Turn Logs it will start from any recorded Turn.
+Because Aeolus doesn't need Bevy, the whole game can be simulated headless, on a server or in CI. **winds-sandbox** is the test framework: a TOML file scripts any action, frame by frame, and checks the state the game declares. Today a script starts from the game's startup. With Turn Logs it will start from any recorded Turn.
 
 LDtk maps are planned for Boreas. Today each game loads its own.
 

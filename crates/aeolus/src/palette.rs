@@ -121,7 +121,7 @@ mod tests {
     #[test]
     fn parses_the_repo_test_palette_in_order_with_duplicates() {
         let p = test_palette();
-        assert_eq!(p.name(), Some("Anemoi Test"));
+        assert_eq!(p.name(), Some("Winds Test"));
         assert_eq!(p.colors().len(), 8);
         assert_eq!(p.at(0), Some(Rgb8::new(0, 0, 0)));
         assert_eq!(p.at(3), Some(Rgb8::new(200, 40, 40)), "a row with no name");

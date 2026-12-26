@@ -1,6 +1,6 @@
 # Aeolus
 
-The deterministic, Bevy-free simulation core of Anemoi. Integers only, its own
+The deterministic, Bevy-free simulation core of Winds. Integers only, its own
 seeded RNG (`Pcg32`), ordered maps, no clock: the same Intents from the same seed
 give the same Events everywhere.
 

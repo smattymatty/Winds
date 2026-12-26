@@ -1,4 +1,4 @@
-# anemoi-sandbox
+# winds-sandbox
 
 Play a Boreas game from a TOML script, headless or in a window, and read its
 state. A separate crate, so games that only use Boreas' UI never compile it.
@@ -8,7 +8,7 @@ Implement `Config` for your game and call `run` from an example:
 ```rust,ignore
 struct MyGame;
 
-impl anemoi_sandbox::Config for MyGame {
+impl winds_sandbox::Config for MyGame {
     fn game() -> impl Plugin { my_game::GamePlugin }
     fn asset_plugin() -> AssetPlugin { my_game::asset_plugin() }
     fn view_size(app: &mut App, size: UVec2) { app.insert_resource(my_game::ViewSize(size)); }
@@ -16,7 +16,7 @@ impl anemoi_sandbox::Config for MyGame {
     // `cell_center` defaults to a cell's centre at 16 world px, for `cursor_at`.
 }
 
-fn main() { anemoi_sandbox::run::<MyGame>() }
+fn main() { winds_sandbox::run::<MyGame>() }
 ```
 
 `cargo run --example sandbox -- sandbox/walk.toml [--window | --bless]` writes
@@ -58,7 +58,7 @@ never a looser tolerance.
 
 `examples/walk.rs` is the smallest game it drives, with a wall line at x=6
 and a shut gate at (6,4) whose Condition the walker lacks:
-`cargo run -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/walk.toml`;
+`cargo run -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/walk.toml`;
 `scripts/pointer.toml` clicks a cell through the real pointer path;
 `scripts/hover.toml` aims at cells on and off the grid and shoots the outline;
 `scripts/golden/` holds the approved frames: the hover outline, the open Tile Menu

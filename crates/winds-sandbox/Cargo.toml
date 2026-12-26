@@ -1,5 +1,5 @@
 [package]
-name = "anemoi-sandbox"
+name = "winds-sandbox"
 description = "Scripted, headless runner for Boreas games: frames, state dumps and expectations."
 categories = ["game-development", "development-tools::testing"]
 keywords = ["gamedev", "bevy", "testing", "headless"]

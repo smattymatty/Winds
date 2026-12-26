@@ -51,7 +51,7 @@ jobs:
         run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: native tests
         # One call, so Bevy's features unify into a single build.
-        run: cargo test --locked -p boreas -p anemoi-sandbox
+        run: cargo test --locked -p boreas -p winds-sandbox
       - name: wasm check
         run: cargo check --locked --workspace --target wasm32-unknown-unknown
       - name: sandbox smoke run on software Vulkan (lavapipe, no GPU)
@@ -59,11 +59,11 @@ jobs:
         env:
           RUST_LOG: error
         run: |
-          cargo run --locked -q -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/walk.toml
-          cargo run --locked -q -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/pointer.toml
-          cargo run --locked -q -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/hover.toml
-          cargo run --locked -q -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/tile_menu.toml
-          cargo run --locked -q -p anemoi-sandbox --example walk -- crates/anemoi-sandbox/scripts/tile_cursor.toml
+          cargo run --locked -q -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/walk.toml
+          cargo run --locked -q -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/pointer.toml
+          cargo run --locked -q -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/hover.toml
+          cargo run --locked -q -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/tile_menu.toml
+          cargo run --locked -q -p winds-sandbox --example walk -- crates/winds-sandbox/scripts/tile_cursor.toml
       - name: keep the frames of a failed smoke run
         # A golden miss on lavapipe: compare these frames with scripts/golden/.
         if: failure()

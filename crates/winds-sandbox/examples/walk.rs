@@ -2,7 +2,7 @@
 //! wall line at x=6, with a shut gate at (6,4), that cuts off the last column.
 //! A click Travels; `1` hands clicks to the Tile Menu and back; `L` toggles the
 //! tile cursor; `V` turns the darkness (radius 4) on, as everything starts lit.
-//!   cargo run -p anemoi-sandbox --example walk -- scripts/walk.toml
+//!   cargo run -p winds-sandbox --example walk -- scripts/walk.toml
 
 use aeolus::{Cell, Cost, Gate, Grid, Kind, Rules, Unit, UnitId, World};
 use bevy::prelude::*;
@@ -114,12 +114,12 @@ impl Plugin for Walk {
     }
 }
 
-impl anemoi_sandbox::Config for Walk {
+impl winds_sandbox::Config for Walk {
     fn game() -> impl Plugin {
         Walk
     }
 }
 
 fn main() {
-    anemoi_sandbox::run::<Walk>();
+    winds_sandbox::run::<Walk>();
 }

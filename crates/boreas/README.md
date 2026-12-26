@@ -70,7 +70,7 @@ Put your world in a `pace::Sim::new(world, player)` resource and add
   stays raw geometry. An `OpenTileMenu` or `TravelTo` the game sends is never gated.
 - `tween`: presentation-only `Transform` tweens, with an optional second leg.
 - `inspect`: `app.inspect(name, dump)` declares a read-only state line;
-  `inspect::snapshot` reads them all. `anemoi-sandbox` reads only these.
+  `inspect::snapshot` reads them all. `winds-sandbox` reads only these.
 
 ## UI
 
