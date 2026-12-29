@@ -47,7 +47,7 @@ const GAME_WORDS: [&str; 25] = [
 ];
 
 /// The neutral terms `CONTEXT.md` must define.
-const VOCABULARY: [&str; 18] = [
+const VOCABULARY: [&str; 21] = [
     "Unit",
     "Intent",
     "Event",
@@ -66,6 +66,9 @@ const VOCABULARY: [&str; 18] = [
     "Refusal",
     "Sight",
     "Light",
+    "Puff",
+    "Particle",
+    "Linger",
 ];
 
 fn root() -> PathBuf {

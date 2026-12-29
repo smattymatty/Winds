@@ -69,6 +69,12 @@ Put your world in a `pace::Sim::new(world, player)` resource and add
   `outline::Pointer<G>` param (`cell()`: on the grid and lit); `outline::pointed`
   stays raw geometry. An `OpenTileMenu` or `TravelTo` the game sends is never gated.
 - `tween`: presentation-only `Transform` tweens, with an optional second leg.
+- `particles`: `ParticlePlugin` (it brings `LingerPlugin`). Describe a `Puff` (a
+  square or a sheet, how many, how fast, how long), add it to `Assets<Puff>`, and
+  write a `Spray` message wherever you want one; the same seed sprays the same
+  way. Order your own systems around `ParticleSet`. Dump `particles`: `live=N`.
+- `linger`: a `Linger` on any `Sprite` keeps it for a set time, fades it over the
+  last of that, then removes it. Dump `lingers`: `left=N`.
 - `inspect`: `app.inspect(name, dump)` declares a read-only state line;
   `inspect::snapshot` reads them all. `winds-sandbox` reads only these.
 

@@ -80,3 +80,16 @@ never remembered. Within a square radius, an open cell in Sight takes
 `radius + 1` minus its distance; 0 is dark. A blocking or gate cell takes the
 brightest open cell beside it, so a seen wall is lit and light never runs along
 walls (`aeolus::light`).
+
+**Puff**:
+The description of one kind of Particle: its picture, how many at once, how fast
+and how wide they fly, what slows and pulls them, how long they last. A game
+keeps its Puffs as its own data; Boreas only plays them.
+
+**Particle**:
+One short-lived speck made from a Puff at a spot the game chose. Presentation
+only: it never touches the world, so no replay holds it.
+
+**Linger**:
+To stay on screen for a set time, fade over the last of it, then be removed. A
+settled Particle Lingers, and so may anything a game leaves behind.
